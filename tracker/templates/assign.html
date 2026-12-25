@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Assign plans{% endblock %}
+{% block content %}
+<h1>Assign a plan</h1>
+<form class="card form-card" method="post">
+    {% csrf_token %}
+    {% include 'fields.html' %}
+    {% if not form.user.field.queryset.exists %}
+        <p>A user needs to sign up first.</p>
+    {% elif not form.plan.field.queryset.exists %}
+        <a href="{% url 'add' %}">Add a plan first</a>
+    {% else %}
+        <button class="btn">Assign plan</button>
+    {% endif %}
+</form>
+<h2>Assignments</h2>
+<div class="card table-card table-wrap">
+    <table class="table">
+        <thead><tr><th>User</th><th>Plan</th><th>Start</th><th>Due</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for item in assignments %}
+            <tr>
+                <td>{{ item.user }}</td><td>{{ item.plan.name }}</td>
+                <td>{{ item.start_date }}</td><td>{{ item.due_date }}</td>
+                <td>{% if item.log %}<span class="badge badge-completed">Completed</span>
+                    {% else %}<span class="badge badge-assigned">Assigned</span>{% endif %}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5">No assignments yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

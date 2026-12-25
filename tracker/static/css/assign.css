@@ -1,0 +1,90 @@
+.card-title {
+    margin: 0 0 15px;
+    font-size: 22px;
+}
+
+.form-card {
+    margin-bottom: 30px;
+}
+
+.form-actions {
+    margin-top: 20px;
+}
+
+.table-card .card-title {
+    padding: 20px 20px 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 20px;
+}
+
+.badge-assigned {
+    background: #fff3d1;
+    color: #8a5a00;
+}
+
+.badge-completed {
+    background: #e3f5ea;
+    color: #1b6b3a;
+}
+
+.workout-card {
+    margin-bottom: 25px;
+}
+
+.workout-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.workout-head h2 {
+    margin: 0 0 4px;
+    font-size: 22px;
+}
+
+.workout-meta {
+    margin: 0;
+    color: #6b6b76;
+}
+
+.workout-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 30px;
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 12px 15px;
+    background: #f7f7f8;
+    border-radius: 6px;
+}
+
+.workout-info strong {
+    color: #17171c;
+}
+
+.log-form {
+    border-top: 1px solid #e4e4e9;
+    padding-top: 20px;
+}
+
+.log-form h3 {
+    margin: 0 0 15px;
+    color: #17171c;
+}
+
+.no-assignments {
+    padding: 0 20px 20px;
+}
+
+.no-results {
+    text-align: center;
+}

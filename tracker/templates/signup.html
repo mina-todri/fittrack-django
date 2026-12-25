@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+<div class="auth-wrap card">
+    <h1>Create account</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% include 'fields.html' with signup=True %}
+        <button class="btn btn-block">Sign up</button>
+    </form>
+    <p class="auth-switch">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+</div>
+<script src="{% static 'signup.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% if form.errors %}
+    <p class="alert alert-error">Check the search fields. Enter a positive ID and a duration from 1 to 300 minutes.</p>
+{% else %}
+    <p class="result-count">{{ plans|length }} plan{{ plans|length|pluralize }} found</p>
+    <div class="card plan-list">
+    {% for plan in plans %}
+        <article class="plan-row">
+            <div><h3>{{ plan.name }}</h3><p class="plan-id">ID {{ plan.id }}</p></div>
+            <div>
+                <span class="badge badge-{{ plan.type }}">{{ plan.get_type_display }}</span>
+                <span class="badge badge-level">{{ plan.get_level_display }}</span>
+            </div>
+            <p class="plan-meta">{{ plan.duration }} minutes</p>
+            <div class="admin-actions">
+                <a class="btn btn-secondary" href="{% url 'details' plan.id %}">View details</a>
+                {% if user.is_staff %}
+                    <a class="btn" href="{% url 'edit' plan.id %}">Edit</a>
+                    <a class="btn btn-danger" href="{% url 'delete' plan.id %}">Delete</a>
+                {% endif %}
+            </div>
+        </article>
+    {% empty %}
+        <p class="no-results">No plans found.</p>
+    {% endfor %}
+    </div>
+{% endif %}

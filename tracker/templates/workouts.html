@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}My workouts{% endblock %}
+{% block content %}
+<h1>My workouts</h1>
+{% for item in assignments %}
+    <article class="card workout-card">
+        <h2><a href="{% url 'details' item.plan.pk %}">{{ item.plan.name }}</a></h2>
+        <p>{{ item.plan.get_type_display }} · {{ item.plan.get_level_display }} · {{ item.plan.duration }} minutes</p>
+        <p>Start {{ item.start_date }} · Due {{ item.due_date }}</p>
+        <p>Trainer notes: {{ item.notes|default:"None" }}</p>
+        <a class="btn" href="{% url 'log' item.pk %}">Log workout</a>
+    </article>
+{% empty %}
+    <p class="card">No pending workouts.</p>
+{% endfor %}
+{% endblock %}

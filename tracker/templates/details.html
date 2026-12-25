@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ plan.name }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'plans' %}">← Workout plans</a>
+<article class="card details-card">
+    <div class="details-head">
+        <div><p class="plan-id">ID {{ plan.id }}</p><h1>{{ plan.name }}</h1></div>
+        {% if status %}<span class="badge badge-{{ status|lower }}">{{ status }}</span>{% endif %}
+    </div>
+    <dl class="detail-list">
+        <div class="detail-item"><dt>Type</dt><dd>{{ plan.get_type_display }}</dd></div>
+        <div class="detail-item"><dt>Level</dt><dd>{{ plan.get_level_display }}</dd></div>
+        <div class="detail-item"><dt>Duration</dt><dd>{{ plan.duration }} min</dd></div>
+        <div class="detail-item"><dt>Estimated calories</dt><dd>{{ plan.calories|default_if_none:"Not given" }}</dd></div>
+        <div class="detail-item"><dt>Equipment</dt><dd>{{ plan.equipment|default:"None" }}</dd></div>
+        <div class="detail-item"><dt>Created by</dt><dd>{{ plan.creator }}</dd></div>
+        <div class="detail-item detail-full"><dt>Description</dt><dd>{{ plan.description|linebreaksbr }}</dd></div>
+    </dl>
+    {% if user.is_staff %}
+        <a class="btn" href="{% url 'edit' plan.pk %}">Edit</a>
+        <a class="btn btn-danger" href="{% url 'delete' plan.pk %}">Delete</a>
+    {% elif status == 'Assigned' %}
+        <a class="btn" href="{% url 'workouts' %}">My workouts</a>
+    {% endif %}
+</article>
+{% endblock %}

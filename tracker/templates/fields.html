@@ -1,0 +1,13 @@
+{{ form.non_field_errors }}
+{% for field in form %}
+    <div class="form-group">
+        {{ field.label_tag }} {% if not field.field.required and not search %}(optional){% endif %}
+        {{ field }}
+        {{ field.errors }}
+        {% if signup and field.name == 'username' %}
+            <small id="availability" data-url="{% url 'check_username' %}" aria-live="polite"></small>
+        {% elif signup and field.name == 'password1' %}
+            <small>At least 8 characters, including uppercase, lowercase and a number.</small>
+        {% endif %}
+    </div>
+{% endfor %}

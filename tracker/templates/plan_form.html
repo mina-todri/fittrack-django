@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Plan form{% endblock %}
+{% block content %}
+<h1>{% if plan.pk %}Edit plan #{{ plan.pk }}{% else %}Add plan{% endif %}</h1>
+<form method="post" class="card">
+    {% csrf_token %}
+    {% include 'fields.html' %}
+    <button class="btn">Save plan</button>
+    <a class="btn btn-secondary" href="{% url 'plans' %}">Cancel</a>
+</form>
+{% endblock %}

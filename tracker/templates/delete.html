@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Delete plan{% endblock %}
+{% block content %}
+<form class="card confirm-box" method="post">
+    {% csrf_token %}
+    <h1>Delete {{ plan.name }}?</h1>
+    <p class="confirm-warning">This also deletes all assignments and workout logs for this plan.</p>
+    <button class="btn btn-danger">Delete permanently</button>
+    <a class="btn btn-secondary" href="{% url 'plans' %}">Cancel</a>
+</form>
+{% endblock %}

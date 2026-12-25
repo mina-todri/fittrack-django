@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block main %}
+<header class="hero">
+    <div class="container">
+        <h1>Plan the workout. Do it. Log it.</h1>
+        <p>Your trainer assigns the plan, you log every session, and your history shows how far you have come.</p>
+        <div class="hero-actions">
+            <a class="btn" href="{% url 'signup' %}">Create account</a>
+            <a class="btn btn-secondary" href="{% url 'login' %}">Log in</a>
+        </div>
+    </div>
+</header>
+<section class="container section">
+    <h2 class="how-title">How it works</h2>
+    <ol class="steps">
+        <li><strong>Get a plan.</strong> An admin assigns you a plan with its type, level, duration and equipment.</li>
+        <li><strong>Do the workout.</strong> Open your plan, read the details, and train at your own pace.</li>
+        <li><strong>Log the result.</strong> Record the date, the time you spent and how hard it felt. Check it later in your history.</li>
+    </ol>
+</section>
+{% endblock %}

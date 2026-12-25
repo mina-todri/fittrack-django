@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Workout plans{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Workout plans</h1>
+    {% if user.is_staff %}<a class="btn" href="{% url 'add' %}">Add plan</a>{% endif %}
+</div>
+{% if not user.is_staff %}
+<form class="card search-card" id="search">
+    <div class="search-grid">{% include 'fields.html' with search=True %}</div>
+    <button class="btn">Search</button>
+    <button class="btn btn-secondary" type="button" id="clear">Clear</button>
+</form>
+<script defer src="{% static 'search.js' %}"></script>
+{% endif %}
+<div id="results" aria-live="polite">{% include 'results.html' %}</div>
+{% endblock %}

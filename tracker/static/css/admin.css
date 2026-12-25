@@ -1,0 +1,98 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+h2 {
+    margin-bottom: 12px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.table th {
+    font-size: 15px;
+    letter-spacing: 0.3px;
+}
+
+.table td:first-child {
+    font-weight: bold;
+    color: #17171c;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-actions .btn {
+    padding: 6px 14px;
+    font-size: 14px;
+}
+
+.plan-id {
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: #17171c;
+}
+
+.form-actions {
+    margin-top: 25px;
+}
+
+.confirm-box {
+    max-width: 520px;
+    margin: 30px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.confirm-text {
+    font-size: 18px;
+}
+
+.confirm-warning {
+    color: #c62828;
+    margin-bottom: 20px;
+}
+
+.confirm-box .form-actions {
+    justify-content: center;
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-actions {
+        flex-direction: column;
+    }
+
+    .form-card,
+    .confirm-box {
+        padding: 20px;
+    }
+}
+
+.auto-id {
+    margin-bottom: 15px;
+}

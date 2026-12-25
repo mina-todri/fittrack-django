@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FitTrack | {% block title %}Home{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% if user.is_authenticated %}
+        {% if user.is_staff %}<link rel="stylesheet" href="{% static 'css/admin.css' %}">{% endif %}
+        <link rel="stylesheet" href="{% static 'css/assign.css' %}">
+        <link rel="stylesheet" href="{% static 'css/user.css' %}">
+    {% endif %}
+</head>
+<body {% if user.is_authenticated %}class="app-page"{% endif %}>
+<nav class="navbar">
+    <div class="container">
+        <a class="brand" href="{% url 'home' %}">FitTrack</a>
+        <ul>
+        {% if user.is_authenticated %}
+            <li class="nav-user">{{ user.username }} · {% if user.is_staff %}Admin{% else %}User{% endif %}</li>
+            <li><a class="nav-link {% if request.resolver_match.url_name == 'plans' %}active{% endif %}" href="{% url 'plans' %}">Workout plans</a></li>
+            {% if user.is_staff %}
+                <li><a class="nav-link" href="{% url 'add' %}">Add plan</a></li>
+                <li><a class="nav-link" href="{% url 'assign' %}">Assign plans</a></li>
+            {% else %}
+                <li><a class="nav-link" href="{% url 'workouts' %}">My workouts</a></li>
+                <li><a class="nav-link" href="{% url 'history' %}">History</a></li>
+            {% endif %}
+            <li><form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button class="nav-link">Log out</button>
+            </form></li>
+        {% else %}
+            <li><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+            <li><a class="nav-link" href="{% url 'login' %}">Log in</a></li>
+            <li><a class="nav-link" href="{% url 'signup' %}">Sign up</a></li>
+        {% endif %}
+        </ul>
+    </div>
+</nav>
+<main>
+    {% block main %}
+    <div class="container section">
+        {% for message in messages %}<p class="alert">{{ message }}</p>{% endfor %}
+        {% block content %}{% endblock %}
+    </div>
+    {% endblock %}
+</main>
+<footer class="footer"><p>FitTrack</p></footer>
+</body>
+</html>

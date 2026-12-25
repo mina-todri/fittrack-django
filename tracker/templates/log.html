@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Log workout{% endblock %}
+{% block content %}
+<h1>Log workout</h1>
+<form method="post" class="card">
+    <h2>{{ assignment.plan.name }}</h2>
+    <p>Start {{ assignment.start_date }} · Due {{ assignment.due_date }}</p>
+    {% csrf_token %}
+    {% include 'fields.html' %}
+    <button class="btn">Save workout</button>
+    <a class="btn btn-secondary" href="{% url 'workouts' %}">Cancel</a>
+</form>
+{% endblock %}
